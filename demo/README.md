@@ -1,4 +1,14 @@
-# Demo: Evals – Qualität von KI-Antworten messen
+# Demos
+
+## A · Vom Chat zum Intelligent UI → [`intelligent-ui/index.html`](intelligent-ui/index.html)
+
+Die Datei einfach im Browser öffnen, sie läuft offline und braucht keine Installation. Links steht Stufe 1, ein Chat mit derselben Textwand für alle. Rechts steht Stufe 2: Eine **Kontextplattform** (Rolle, Situation, Rechte) entscheidet, welche **Content-Bausteine** geliefert werden (Warnung, Kennzahl, Trend, Vergleich, Aktion, jeweils mit Quelle), und **Render-Regeln** entscheiden, wie sie erscheinen.
+
+Ausprobieren: Rolle und Situation umschalten, dann auf „JSON“ klicken und sehen, was die Plattform wirklich ausliefert. Im Code (`contentDelivery`, `RULES`, `COMPONENTS`) sind die drei Schichten getrennt kommentiert.
+
+---
+
+# B · Evals – Qualität von KI-Antworten messen
 
 Ein fiktiver KI-Assistent für eine Store-Managerin beantwortet 10 Testfragen. Jede Antwort wird automatisch gegen Regeln geprüft, getrennt nach **Trust**, **Relevance** und **Autonomy**.
 

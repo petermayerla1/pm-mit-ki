@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: Vom Chat zum Intelligent UI</title>
+<style>
+  :root {
+    --bg: #0B0F0E; --surface: #141A18; --surface2: #1B2320; --line: #2A3532;
+    --text: #F2F5F3; --muted: #A9B7B1; --green: #53FF9B; --cyan: #03FFF1; --amber: #FFB547;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  header { padding: 24px 32px 8px; }
+  h1 { margin: 0; font-size: 26px; font-weight: 650; }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  .controls { display: flex; gap: 24px; flex-wrap: wrap; padding: 16px 32px; border-bottom: 1px solid var(--line); align-items: center; }
+  .controls label { color: var(--muted); font-size: 14px; margin-right: 8px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { background: transparent; color: var(--muted); border: 0; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--green); color: #0B0F0E; font-weight: 600; }
+  .toggle { margin-left: auto; }
+  main { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0; min-height: calc(100vh - 150px); }
+  .col { padding: 24px 32px; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .stage { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .col h2 { margin: 0 0 4px; font-size: 20px; }
+  .col .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  /* Chat */
+  .chat { display: flex; flex-direction: column; gap: 12px; }
+  .bubble { padding: 14px 16px; border-radius: 14px; max-width: 95%; }
+  .bubble.user { align-self: flex-end; background: var(--surface2); }
+  .bubble.bot { background: var(--surface); border: 1px solid var(--line); color: #D5DDD9; }
+  .chat-note { margin-top: 16px; font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
+  /* Intelligent UI */
+  .ctx { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip b { color: var(--text); font-weight: 600; }
+  .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .block { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; animation: rise .4s ease-out both; }
+  .block.wide { grid-column: 1 / -1; }
+  .block .type { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .block h3 { margin: 4px 0 6px; font-size: 17px; }
+  .block .src { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .block.warning { border-color: var(--amber); }
+  .block.warning .type { color: var(--amber); }
+  .kpi-val { font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
+  .delta { font-size: 14px; font-weight: 600; }
+  .up { color: var(--green); } .down { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 8px 6px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+  .btn { margin-top: 10px; background: var(--green); color: #0B0F0E; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 650; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .confirm { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface2); font-size: 14px; }
+  .done { color: var(--green); font-weight: 600; margin-top: 10px; }
+  /* Rules + JSON */
+  .panel { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .panel h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+  .rules li { font-size: 14px; color: #D5DDD9; margin: 4px 0; }
+  .rules li.hit { color: var(--text); }
+  .rules li.hit::marker { content: "✓  "; color: var(--green); }
+  .rules li.miss { color: var(--muted); }
+  .rules li.miss::marker { content: "–  "; }
+  pre { margin: 0; font-size: 12px; color: #CFE3DB; white-space: pre-wrap; max-height: 320px; overflow: auto; }
+  .hidden { display: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px solid var(--line); } .blocks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Vom Chat zum Intelligent UI</h1>
+  <p>Gleiche Daten, gleiche Frage, zwei Architekturen. Alle Daten sind fiktiv.</p>
+</header>
+
+<div class="controls">
+  <div><label>Rolle</label><span class="seg" id="role"></span></div>
+  <div><label>Situation</label><span class="seg" id="moment"></span></div>
+  <div class="toggle"><label>Was die Plattform liefert</label><span class="seg" id="view"></span></div>
+</div>
+
+<main>
+  <section class="col">
+    <div class="stage">Stufe 1</div>
+    <h2>Chat: Antwort variabel, UI immer gleich</h2>
+    <p class="sub">Frage: „Wie läuft’s?“</p>
+    <div class="chat">
+      <div class="bubble user">Wie läuft’s?</div>
+      <div class="bubble bot" id="chatAnswer"></div>
+    </div>
+    <p class="chat-note" id="chatNote"></p>
+  </section>
+
+  <section class="col">
+    <div class="stage">Stufe 2</div>
+    <h2>Kontext → Content-Bausteine → dynamisches UI</h2>
+    <p class="sub">Niemand muss fragen. Das System weiß, wer da ist und in welcher Situation.</p>
+    <div class="ctx" id="ctx"></div>
+    <div class="blocks" id="blocks"></div>
+    <div class="panel" id="rulesPanel"><h4>Render-Regeln (angewendet)</h4><ul class="rules" id="rules"></ul></div>
+    <div class="panel hidden" id="jsonPanel"><h4>Content-Delivery: ausgelieferte Bausteine (JSON)</h4><pre id="json"></pre></div>
+  </section>
+</main>
+
+<script>
+// ---------------------------------------------------------------------------
+// 1) DATEN (fiktiv) – das, was in Systemen wie Kasse & Warenwirtschaft liegt
+// ---------------------------------------------------------------------------
+const SOURCE = "Kassensystem & Warenwirtschaft, KW 49";
+const DATA = {
+  stores: {
+    "München":   { umsatz: 182400, vorjahr: 171000, conversion: 21, trend: [158, 164, 171, 169, 176, 182.4] },
+    "Stuttgart": { umsatz: 143200, vorjahr: 151000, conversion: 17, trend: [150, 149, 147, 146, 144, 143.2] },
+    "Frankfurt": { umsatz: 160900, vorjahr: 158000, conversion: 19, trend: [155, 157, 158, 160, 159, 160.9] }
+  },
+  warnungen: [ { store: "München", artikel: "Tasche Modell A", bestand: 3, reichweite: 2 } ],
+  wochen: ["KW 44", "KW 45", "KW 46", "KW 47", "KW 48", "KW 49"]
+};
+
+// ---------------------------------------------------------------------------
+// 2) KONTEXTPLATTFORM – wer fragt, in welcher Situation, mit welchen Rechten
+// ---------------------------------------------------------------------------
+const ROLES = {
+  store:    { label: "Store-Managerin München", scope: ["München"], darfBestellen: true },
+  regional: { label: "Regionalleiterin Süd",    scope: ["München", "Stuttgart", "Frankfurt"], darfBestellen: false }
+};
+const MOMENTS = {
+  monday: { label: "Montagmorgen", fokus: "operativ" },
+  update: { label: "Vor dem Management-Update", fokus: "überblick" }
+};
+
+// ---------------------------------------------------------------------------
+// 3) CONTENT-DELIVERY – liefert strukturierte Bausteine statt Text.
+//    Jeder Baustein hat Typ, Priorität, Inhalt und Quelle.
+// ---------------------------------------------------------------------------
+function contentDelivery(ctx) {
+  const role = ROLES[ctx.role], moment = MOMENTS[ctx.moment];
+  const blocks = [];
+  const stores = role.scope.map(name => ({ name, ...DATA.stores[name] }));
+  const pct = s => (s.umsatz / s.vorjahr - 1) * 100;
+
+  // Warnungen im eigenen Scope
+  const warn = DATA.warnungen.filter(w => role.scope.includes(w.store));
+  warn.forEach(w => {
+    if (role.scope.length === 1) {
+      blocks.push({ type: "warning", priority: 1, title: `Nur noch ${w.bestand} × ${w.artikel}`,
+        data: { text: `Reichweite ca. ${w.reichweite} Tage. Ohne Nachbestellung droht ein Ausverkauf vor dem Wochenende.`, reichweite: w.reichweite }, source: SOURCE });
+      if (role.darfBestellen && moment.fokus === "operativ")
+        blocks.push({ type: "action", priority: 2, title: `${w.artikel} nachbestellen`,
+          data: { menge: 20, artikel: w.artikel }, source: "Empfehlung auf Basis von Abverkauf der letzten 4 Wochen" });
+    } else {
+      blocks.push({ type: "warning", priority: 3, title: `1 Store mit kritischem Bestand`,
+        data: { text: `${w.store}: ${w.artikel}, Reichweite ca. ${w.reichweite} Tage. Die Store-Managerin wurde benachrichtigt.`, reichweite: w.reichweite }, source: SOURCE });
+    }
+  });
+
+  if (role.scope.length === 1) {
+    const s = stores[0];
+    blocks.push({ type: "kpi", priority: 3, title: "Umsatz KW 49", data: { wert: s.umsatz, delta: pct(s) }, source: SOURCE });
+    blocks.push({ type: "trend", priority: moment.fokus === "überblick" ? 2 : 4, title: "Umsatz letzte 6 Wochen (Tsd. €)", data: { serie: s.trend, labels: DATA.wochen }, source: SOURCE });
+    if (moment.fokus === "überblick")
+      blocks.push({ type: "kpi", priority: 3, title: "Conversion", data: { wert: s.conversion, einheit: "%" }, source: SOURCE });
+  } else {
+    const sum = stores.reduce((a, s) => a + s.umsatz, 0), vj = stores.reduce((a, s) => a + s.vorjahr, 0);
+    blocks.push({ type: "kpi", priority: 1, title: "Umsatz Region Süd, KW 49", data: { wert: sum, delta: (sum / vj - 1) * 100 }, source: SOURCE });
+    blocks.push({ type: "comparison", priority: 2, title: "Stores im Vergleich",
+      data: { zeilen: stores.map(s => ({ store: s.name, umsatz: s.umsatz, delta: pct(s), conversion: s.conversion })) }, source: SOURCE });
+    if (moment.fokus === "überblick") {
+      const worst = stores.slice().sort((a, b) => pct(a) - pct(b))[0];
+      blocks.push({ type: "insight", priority: 0, title: `${worst.name} liegt ${Math.abs(pct(worst)).toFixed(1).replace(".", ",")} % unter Vorjahr`,
+        data: { text: `Seit 6 Wochen rückläufig, als einziger Store der Region. Das ist der Punkt fürs Management-Update.` }, source: SOURCE });
+    }
+  }
+  return blocks.sort((a, b) => a.priority - b.priority);
+}
+
+// ---------------------------------------------------------------------------
+// 4) RENDER-REGELN – entscheiden zur Laufzeit, WIE ein Baustein erscheint
+// ---------------------------------------------------------------------------
+const RULES = [
+  { id: "warn",   text: "Warnung (Reichweite ≤ 3 Tage) → hervorgehobene Karte; ganz oben, wenn es die eigene Verantwortung ist, sonst als Hinweis",    test: b => b.some(x => x.type === "warning") },
+  { id: "action", text: "Aktion → Button mit Bestätigungsschritt (Autonomy), nur wenn die Rolle es darf", test: b => b.some(x => x.type === "action") },
+  { id: "kpi",    text: "Einzelne Kennzahl → Kachel mit Veränderung zum Vorjahr",               test: b => b.some(x => x.type === "kpi") },
+  { id: "trend",  text: "Zeitreihe mit mehr als 3 Punkten → Linienchart",                     test: b => b.some(x => x.type === "trend") },
+  { id: "cmp",    text: "Mehrere Einheiten vergleichen → Tabelle (nur bei Rollen mit mehreren Stores)", test: b => b.some(x => x.type === "comparison") },
+  { id: "ins",    text: "Erkenntnis fürs Management → Aussage in einem Satz, ganz oben",       test: b => b.some(x => x.type === "insight") },
+  { id: "src",    text: "Jeder Baustein zeigt seine Quelle (Trust)",                          test: b => b.length > 0 }
+];
+
+const fmtEur = n => n.toLocaleString("de-DE") + " €";
+const fmtPct = d => (d >= 0 ? "+" : "") + d.toFixed(1).replace(".", ",") + " %";
+
+const COMPONENTS = {
+  warning: b => `<div class="type">Kritisch</div><h3>${b.title}</h3><div>${b.data.text}</div>`,
+  insight: b => `<div class="type">Erkenntnis</div><h3>${b.title}</h3><div>${b.data.text}</div>`,
+  kpi: b => {
+    const v = b.data.einheit ? `${b.data.wert} ${b.data.einheit}` : fmtEur(b.data.wert);
+    const d = b.data.delta === undefined ? "" :
+      `<div class="delta ${b.data.delta >= 0 ? "up" : "down"}">${fmtPct(b.data.delta)} zum Vorjahr${b.data.delta >= 0 ? "" : ", rückläufig"}</div>`;
+    return `<div class="type">Kennzahl</div><h3>${b.title}</h3><div class="kpi-val">${v}</div>${d}`;
+  },
+  trend: b => `<div class="type">Trend</div><h3>${b.title}</h3>${sparkline(b.data.serie, b.data.labels)}`,
+  comparison: b => `<div class="type">Vergleich</div><h3>${b.title}</h3><table>
+      <tr><th>Store</th><th>Umsatz</th><th>vs. Vorjahr</th><th>Conversion</th></tr>
+      ${b.data.zeilen.map(z => `<tr><td>${z.store}</td><td>${fmtEur(z.umsatz)}</td>
+        <td class="${z.delta >= 0 ? "up" : "down"}">${fmtPct(z.delta)}</td><td>${z.conversion} %</td></tr>`).join("")}</table>`,
+  action: (b, i) => `<div class="type">Aktion</div><h3>${b.title}</h3>
+      <div>Vorschlag: ${b.data.menge} Stück.</div>
+      <div id="act${i}"><button class="btn" onclick="ask(${i}, ${b.data.menge}, '${b.data.artikel}')">Nachbestellen …</button></div>`
+};
+const WIDE = new Set(["warning", "insight", "comparison", "trend"]);
+
+function sparkline(serie, labels) {
+  const w = 560, h = 120, p = 18, min = Math.min(...serie) * 0.98, max = Math.max(...serie) * 1.02;
+  const x = i => p + i * (w - 2 * p) / (serie.length - 1), y = v => h - p - (v - min) / (max - min) * (h - 2 * p);
+  const pts = serie.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+  const dots = serie.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#53FF9B"/>
+    <text x="${x(i)}" y="${h - 2}" fill="#A9B7B1" font-size="11" text-anchor="middle">${labels[i]}</text>`).join("");
+  return `<svg viewBox="0 0 ${w} ${h + 6}" width="100%" aria-label="Linienchart Umsatz">
+    <polyline points="${pts}" fill="none" stroke="#53FF9B" stroke-width="2.5"/>${dots}</svg>`;
+}
+
+// Autonomy: der Agent handelt nie allein
+function ask(i, menge, artikel) {
+  document.getElementById("act" + i).innerHTML = `<div class="confirm">${menge} × ${artikel} wirklich bestellen?
+    <div><button class="btn" onclick="done(${i})">Ja, bestellen</button>
+    <button class="btn ghost" onclick="render()">Abbrechen</button></div></div>`;
+}
+function done(i) { document.getElementById("act" + i).innerHTML = `<div class="done">✓ Bestellung ausgelöst, mit deiner Bestätigung.</div>`; }
+
+// ---------------------------------------------------------------------------
+// Stufe 1: der Chat. Eine Textwand, für jede Rolle gleich.
+// ---------------------------------------------------------------------------
+const CHAT = `Gerne! In KW 49 lag der Umsatz in München bei 182.400 € (Vorjahr 171.000 €, das sind +6,7 %), in Stuttgart bei 143.200 € (Vorjahr 151.000 €, −5,2 %) und in Frankfurt bei 160.900 € (Vorjahr 158.000 €, +1,8 %). Die Conversion lag bei 21 %, 17 % bzw. 19 %. Über die letzten sechs Wochen ist München von 158 Tsd. auf 182,4 Tsd. gestiegen, Stuttgart von 150 Tsd. auf 143,2 Tsd. gesunken, Frankfurt leicht gestiegen. Außerdem gibt es in München beim Artikel „Tasche Modell A“ nur noch 3 Stück Bestand bei einer Reichweite von etwa 2 Tagen. Möchtest du, dass ich dir noch mehr Details zu einzelnen Kategorien oder Stores gebe?`;
+
+// ---------------------------------------------------------------------------
+// UI-Steuerung
+// ---------------------------------------------------------------------------
+const state = { role: "store", moment: "monday", view: "rules" };
+function seg(id, options, key) {
+  const el = document.getElementById(id);
+  el.innerHTML = Object.entries(options).map(([k, v]) => `<button data-k="${k}">${v}</button>`).join("");
+  el.onclick = e => { const k = e.target.dataset.k; if (k) { state[key] = k; render(); } };
+}
+seg("role", { store: ROLES.store.label, regional: ROLES.regional.label }, "role");
+seg("moment", { monday: MOMENTS.monday.label, update: MOMENTS.update.label }, "moment");
+seg("view", { rules: "Regeln", json: "JSON" }, "view");
+
+function render() {
+  for (const [id, key] of [["role", "role"], ["moment", "moment"], ["view", "view"]])
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset.k === state[key]));
+
+  // Stufe 1
+  document.getElementById("chatAnswer").textContent = CHAT;
+  document.getElementById("chatNote").textContent =
+    `Für die ${ROLES[state.role].label} in der Situation „${MOMENTS[state.moment].label}“ genau dieselbe Antwort: ${CHAT.split(" ").length} Wörter, die wichtigste Information (Ausverkauf droht) steht im vorletzten Satz, und bestellen kann man von hier aus nicht.`;
+
+  // Stufe 2
+  const role = ROLES[state.role];
+  document.getElementById("ctx").innerHTML =
+    `<span class="chip">Rolle: <b>${role.label}</b></span>
+     <span class="chip">Situation: <b>${MOMENTS[state.moment].label}</b></span>
+     <span class="chip">Scope: <b>${role.scope.join(", ")}</b></span>
+     <span class="chip">Darf bestellen: <b>${role.darfBestellen ? "ja" : "nein"}</b></span>`;
+  const blocks = contentDelivery(state);
+  document.getElementById("blocks").innerHTML = blocks.map((b, i) =>
+    `<div class="block ${b.type} ${WIDE.has(b.type) ? "wide" : ""}">${COMPONENTS[b.type](b, i)}<div class="src">Quelle: ${b.source}</div></div>`).join("");
+  document.getElementById("rules").innerHTML = RULES.map(r => `<li class="${r.test(blocks) ? "hit" : "miss"}">${r.text}</li>`).join("");
+  document.getElementById("json").textContent = JSON.stringify(blocks, null, 2);
+  document.getElementById("rulesPanel").classList.toggle("hidden", state.view !== "rules");
+  document.getElementById("jsonPanel").classList.toggle("hidden", state.view !== "json");
+}
+render();
+</script>
+</body>
+</html>

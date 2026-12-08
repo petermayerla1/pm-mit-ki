@@ -58,10 +58,12 @@ Hier steht keine Theorie, sondern das, was wir beim Bau eines KI-Agenten für En
 | [`talk/`](talk/) | Belege und Weiterlesen: die Talks von Just Product 2026, auf die sich der Vortrag bezieht |
 | [`framework/`](framework/) | Templates: Inception, Prototyp→Produkt-Checkliste, Eval-Plan |
 | [`prompts/`](prompts/) | Prompt-Bibliothek für jede Phase, zum Kopieren und Anpassen |
-| [`demo/`](demo/) | Mini-Eval-Harness in Python. Zeigt, wie man misst, ob ein KI-Feature gut ist |
+| [`demo/`](demo/) | **Intelligent UI** (HTML, im Browser öffnen): Chat vs. kontextabhängiges UI. **Evals** (Python): messen, ob ein KI-Feature gut ist |
 | [`uebung/`](uebung/) | Hands-on: in 90 Minuten von der Idee zum evaluierten Prototyp |
 
 ## Schnellstart Demo
+
+`demo/intelligent-ui/index.html` öffnet ihr einfach im Browser.
 
 ```bash
 cd demo
