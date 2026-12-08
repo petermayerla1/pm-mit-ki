@@ -31,6 +31,8 @@ Hier steht keine Theorie, sondern das, was wir beim Bau eines KI-Agenten für En
 
 Bei uns heißt das **E2E Ownership**: Eine Person verantwortet ein Thema von Ende zu Ende, von der Idee über den Code bis zum Betrieb. Eine Kette aus Rollen, die sich gegenseitig Tickets reichen, gibt es dann nicht mehr. KI macht das erst möglich, denn eine Person kann heute Prototyp, Code, Evals und Fix selbst stemmen.
 
+**Wie man das organisiert:** mit **Forward Deployed Engineers** in **Pods nach Industrie**. Die Branchenexperten sind schon im Sales dabei, bauen die Produktionsmodelle und integrieren neue Use Cases direkt in eine gemeinsame **Capability Map**. So wird aus jedem Kunden-Use-Case ein wiederverwendbarer Baustein für alle, statt einer Sonderlösung.
+
 | | Viele machen | Der echte Effekt |
 |---|---|---|
 | Prototyp | KI hilft beim Konzept, danach geht es wie bisher durch Design und Entwicklung | Der PM baut selbst, die Übersetzungsschleife fällt weg (Frage 1) |
