@@ -76,7 +76,7 @@ ANTHROPIC_API_KEY=... python3 run_evals.py --model claude   # optional mit echte
 2. **Prototypen sind Fragen, keine Antworten.** Jeder Prototyp braucht die Hypothese, die er testet.
 3. **Ohne Evals kein Produkt.** Wer nicht messen kann, ob die KI gut antwortet, shippt ein Gerücht.
 4. **Kontext schlägt Modell.** Der größte Hebel liegt fast immer darin, *was* das Modell über Nutzer und Situation weiß.
-5. **Schützt den Core.** Was für alle Kunden gilt, gehört in den Core, alles andere in die Konfiguration. Sonst baut ihr zehn Prototypen statt ein Produkt.
+5. **Baut eine Plattform, die Product ermöglicht.** Neue Features entstehen im Idealfall aus Bausteinen, die schon da sind. Wo das nicht reicht, passt ihr das Feature an. Neue Bausteine gibt es nur nach gemeinsamer Abstimmung mit Engineering und Plattform. Bauen ist billig geworden, Betreiben nicht. Sonst habt ihr zehn Prototypen statt eines Produkts.
 6. **Baut Werkzeuge, nicht nur Features, und schließt damit den Loop.** Ein Agent für den eigenen Workflow ist nett. Echte Arbeit nimmt erst die Kette ab, die Nutzerfeedback automatisch zu Evals, Fixes und Tickets macht (AI for AI).
 7. **Hört auf Symptome, löst Ursachen.** „Zu lang“ oder „andere Navigation“ heißt fast immer: nicht das Richtige zur richtigen Zeit.
 
