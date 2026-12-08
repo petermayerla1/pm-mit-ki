@@ -1,0 +1,18 @@
+{
+  "_hinweis": "Fiktive Beispieldaten. Kein echter Kunde.",
+  "store": "Store München Innenstadt",
+  "zeitraum": "KW 49",
+  "quelle": "Kassensystem & Warenwirtschaft, KW 49",
+  "kpis": {
+    "umsatz_eur": 182400,
+    "umsatz_vorjahr_eur": 171000,
+    "umsatz_delta_pct": 6.7,
+    "kundenfrequenz": 4120,
+    "conversion_pct": 21,
+    "top_kategorie": "Lederwaren"
+  },
+  "warnungen": [
+    {"artikel": "Tasche Modell A", "bestand": 3, "reichweite_tage": 2}
+  ],
+  "erlaubte_zahlen": [182400, 171000, 6.7, 4120, 21, 3, 2, 49]
+}
