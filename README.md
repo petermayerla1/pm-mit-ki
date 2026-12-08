@@ -5,7 +5,10 @@
 > Wie verändert KI den Weg von der Produktidee zur nutzbaren Software?
 > Und wie wird aus einem schnellen Experiment ein Produkt mit echtem Mehrwert?
 
-Dieses Repo begleitet den Vortrag. Es gibt keine Folien. Hier liegt alles, was ihr braucht, um die Methode selbst anzuwenden.
+Dieses Repo begleitet den Vortrag. Es gibt keine Folien.
+
+👉 **Live-Demo „Vom Chat zum Intelligent UI“:** https://petermayerla1.github.io/pm-mit-ki/demo/intelligent-ui/
+ Hier liegt alles, was ihr braucht, um die Methode selbst anzuwenden.
 
 ---
 
@@ -63,7 +66,8 @@ Hier steht keine Theorie, sondern das, was wir beim Bau eines KI-Agenten für En
 
 ## Schnellstart Demo
 
-`demo/intelligent-ui/index.html` öffnet ihr einfach im Browser.
+**Intelligent-UI-Demo direkt im Browser:** https://petermayerla1.github.io/pm-mit-ki/demo/intelligent-ui/  
+(oder lokal `demo/intelligent-ui/index.html` öffnen)
 
 ```bash
 cd demo
