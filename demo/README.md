@@ -6,6 +6,8 @@ Die Datei einfach im Browser öffnen, sie läuft offline und braucht keine Insta
 
 Ausprobieren: Rolle und Situation umschalten, dann auf „JSON“ klicken und sehen, was die Plattform wirklich ausliefert. Im Code (`contentDelivery`, `RULES`, `COMPONENTS`) sind die drei Schichten getrennt kommentiert.
 
+**In der Praxis standardisiert:** Dasselbe Muster gibt es als offenes Protokoll, [A2UI](https://github.com/google/A2UI) von Google. Der Agent beschreibt die Oberfläche als deklaratives JSON, und die App rendert sie mit ihrem eigenen Komponentenkatalog, nativ auf Web, Android und iOS. Verwandt sind [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (Verbindung Agent-Backend ↔ Frontend) und A2A (Agent ↔ Agent). Diese Demo ist bewusst ohne Framework gebaut, damit man das Prinzip in einer Datei sieht.
+
 ---
 
 # B · Evals – Qualität von KI-Antworten messen
