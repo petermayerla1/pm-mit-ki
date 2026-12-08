@@ -24,7 +24,19 @@ Hier steht keine Theorie, sondern das, was wir beim Bau eines KI-Agenten für En
 | **4. Wann sagen wir Nein?** | Jeder Kunde will eine andere Navigation. | Ein Navigationswunsch heißt meist „Ich finde nicht, was ich brauche“. Statt zehn Navigationen zu bauen, machen wir den Kontext so gut, dass Suchen überflüssig wird. |
 | **5. Wo bringt KI für uns selbst wirklich etwas?** | Unser Loop: Nutzerfeedback → automatisch in die Evals → regelmäßiger Lauf → ein Judge prüft „gelöst?“ → ein Autofix-Agent versucht einen PR → sonst Ticket, das nachgehalten wird. | Wer nur den eigenen Workflow mit einem Agenten beschleunigt, wird selbst schneller, nimmt dem Team aber keine Arbeit ab. Der echte Vorteil kommt erst mit dem **geschlossenen Loop**. |
 
-**Schlussfolgerung:** KI macht das Bauen schnell. Den Wert macht sie nicht automatisch. Der entsteht durch Kontext, durch Nutzung und durch einen Loop, der aus jedem Feedback automatisch lernt.
+## Der große Punkt: Wo der AI-ROI wirklich herkommt
+
+**Der ROI von KI kommt erst, wenn die Schichten dazwischen wegfallen**, also Übergaben, Abstimmungsrunden und Übersetzungsschleifen.
+
+| | Viele machen | Der echte Effekt |
+|---|---|---|
+| Prototyp | KI hilft beim Konzept, danach geht es wie bisher durch Design und Entwicklung | Der PM baut selbst, die Übersetzungsschleife fällt weg (Frage 1) |
+| Qualität | Jeder bekommt einen Agenten für die eigenen Tasks | Feedback → Eval → Fix → Ticket läuft als geschlossener Loop, die Abstimmungskette fällt weg (Frage 5) |
+| Ergebnis | Einzelne Schritte werden schneller, der Gesamtprozess bleibt gleich langsam | Der Prozess selbst wird kürzer |
+
+Wer KI nur in die bestehende Kette steckt, wird an einzelnen Stellen schneller. Die eingesparte Zeit frisst dann die Abstimmung. Schon auf der Just Product 2026 kam dazu eine Zahl aus einer Atlassian-Umfrage: 80 % der Teams shippen mit KI schneller, aber Kunden sehen keinen Mehrwert.
+
+**Schlussfolgerung:** KI macht das Bauen schnell. Den Wert macht sie nicht automatisch. Der entsteht durch Kontext, durch Nutzung und erst dann, wenn ihr euch traut, die Schichten dazwischen abzuschaffen.
 
 ---
 
@@ -84,7 +96,8 @@ ANTHROPIC_API_KEY=... python3 run_evals.py --model claude   # optional mit echte
 4. **Kontext schlägt Modell.** Der größte Hebel liegt fast immer darin, *was* das Modell über Nutzer und Situation weiß.
 5. **Baut eine Plattform, die Product ermöglicht.** Neue Features entstehen im Idealfall aus Bausteinen, die schon da sind. Wo das nicht reicht, passt ihr das Feature an. Neue Bausteine gibt es nur nach gemeinsamer Abstimmung mit Engineering und Plattform. Bauen ist billig geworden, Betreiben nicht. Sonst habt ihr zehn Prototypen statt eines Produkts.
 6. **Baut Werkzeuge, nicht nur Features, und schließt damit den Loop.** Ein Agent für den eigenen Workflow ist nett. Echte Arbeit nimmt erst die Kette ab, die Nutzerfeedback automatisch zu Evals, Fixes und Tickets macht (AI for AI).
-7. **Hört auf Symptome, löst Ursachen.** „Zu lang“ oder „andere Navigation“ heißt fast immer: nicht das Richtige zur richtigen Zeit.
+7. **Schafft Schichten ab, statt sie zu beschleunigen.** Der AI-ROI kommt erst, wenn Übergaben und Abstimmungen wegfallen, nicht wenn jede Station ein bisschen schneller wird.
+8. **Hört auf Symptome, löst Ursachen.** „Zu lang“ oder „andere Navigation“ heißt fast immer: nicht das Richtige zur richtigen Zeit.
 
 ## Weiterlesen
 
