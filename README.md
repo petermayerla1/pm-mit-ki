@@ -22,6 +22,7 @@ Hier steht keine Theorie, sondern das, was wir beim Bau eines KI-Agenten für En
 | **2. Warum hat unser erster Ansatz nicht gereicht?** | Das Feedback war immer „zu detailliert, muss auf den Punkt kommen“. Wir haben gekürzt, Detailstufen gebaut und auf Tempo optimiert. Das eigentliche Problem war die Informationsarchitektur. | Nutzerfeedback beschreibt Symptome, nicht die Ursache. Die Lösung war Kontext: das Richtige zur richtigen Zeit für die richtige Person. |
 | **3. Woran merken wir, ob es gut ist?** | Sicher wissen wir es nie. Erst die Nutzung zeigt es, und selbst die hängt davon ab, woran die Nutzer beim Kunden gemessen werden. | Evals sagen, ob eine Antwort *stimmt*. Ob sie *Wert* hat, entscheidet die Nutzung. Und jedes neue Eval drückt den Score erst einmal nach unten. Das ist gewollt. |
 | **4. Wann sagen wir Nein?** | Jeder Kunde will eine andere Navigation. | Ein Navigationswunsch heißt meist „Ich finde nicht, was ich brauche“. Statt zehn Navigationen zu bauen, machen wir den Kontext so gut, dass Suchen überflüssig wird. |
+| **Und statt Sonderlösungen? Instant Execution** | Wir schicken Kunden keine Rollout-Roadmaps mehr. Das Produkt muss sofort einsetzbar sein. Kunden definieren ihre Insights selbst, und das System merkt sich Präferenzen explizit (der Nutzer sagt es) und implizit (es lernt aus dem Verhalten). | Die Antwort auf zehn Kundenwünsche ist nicht zehn Projekte, sondern ein Produkt, das sich jeder Kunde sofort selbst passend macht, mit Agents, die Onboarding und Personalisierung übernehmen. |
 | **5. Wo bringt KI für uns selbst wirklich etwas?** | Unser Loop: Nutzerfeedback → automatisch in die Evals → regelmäßiger Lauf → ein Judge prüft „gelöst?“ → ein Autofix-Agent versucht einen PR → sonst Ticket, das nachgehalten wird. | Wer nur den eigenen Workflow mit einem Agenten beschleunigt, wird selbst schneller, nimmt dem Team aber keine Arbeit ab. Der echte Vorteil kommt erst mit dem **geschlossenen Loop**. |
 
 ## Der große Punkt: E2E Ownership, oder wo der AI-ROI wirklich herkommt
@@ -99,7 +100,8 @@ ANTHROPIC_API_KEY=... python3 run_evals.py --model claude   # optional mit echte
 5. **Baut eine Plattform, die Product ermöglicht.** Neue Features entstehen im Idealfall aus Bausteinen, die schon da sind. Wo das nicht reicht, passt ihr das Feature an. Neue Bausteine gibt es nur nach gemeinsamer Abstimmung mit Engineering und Plattform. Bauen ist billig geworden, Betreiben nicht. Sonst habt ihr zehn Prototypen statt eines Produkts.
 6. **Baut Werkzeuge, nicht nur Features, und schließt damit den Loop.** Ein Agent für den eigenen Workflow ist nett. Echte Arbeit nimmt erst die Kette ab, die Nutzerfeedback automatisch zu Evals, Fixes und Tickets macht (AI for AI).
 7. **E2E Ownership: Schafft Schichten ab, statt sie zu beschleunigen.** Der AI-ROI kommt erst, wenn eine Person ein Thema von der Idee bis zum Code verantwortet und Übergaben wegfallen, nicht wenn jede Station ein bisschen schneller wird.
-8. **Hört auf Symptome, löst Ursachen.** „Zu lang“ oder „andere Navigation“ heißt fast immer: nicht das Richtige zur richtigen Zeit.
+8. **Instant Execution statt Rollout-Roadmap.** Das Produkt muss am ersten Tag Wert liefern. Kunden konfigurieren selbst, das System lernt über explizite und implizite Memories mit.
+9. **Hört auf Symptome, löst Ursachen.** „Zu lang“ oder „andere Navigation“ heißt fast immer: nicht das Richtige zur richtigen Zeit.
 
 ## Weiterlesen
 
