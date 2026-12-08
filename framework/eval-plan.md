@@ -29,5 +29,19 @@ Quelle: echte Nutzeranfragen (anonymisiert) > von Experten geschrieben > von KI 
 - Schwelle pro Dimension (z. B. Trust 100 %, Relevance ≥ 80 %)
 - Evals laufen bei **jeder** Änderung an Prompt, Modell oder Kontext-Pipeline
 - Rote Fälle sind Produktgespräche, keine reinen Bugs
+- **Ein sinkender Score ist oft ein gutes Zeichen:** Jeder neue Fall, besonders aus echtem Nutzerfeedback, drückt den Score erst einmal. Das heißt, ihr habt ein neues Fehlerbild gefunden. Wer immer bei 100 % steht, testet nicht genug.
+
+## Schritt 5: Den Loop schließen
+Evals entfalten ihren Wert erst, wenn sie automatisch aus der Nutzung lernen:
+
+```
+Nutzerfeedback ──▶ automatisch neuer Eval-Fall ──▶ regelmäßiger Lauf ──▶ Judge: gelöst?
+                                                                          │
+              Ticket, nachgehalten ◀── nein ◀── Autofix-Agent versucht PR ◀┘
+```
+
+- Jedes Feedback wird ein Testfall und bleibt als Regressionstest erhalten.
+- Ein Agent versucht zuerst selbst den Fix. Klappt das nicht, übernimmt ein Mensch per Ticket.
+- Der Judge ist selbst ein KI-Produkt: Prüft ihn regelmäßig mit menschlichen Stichproben.
 
 → Lauffähiges Beispiel: [`../demo/`](../demo/)

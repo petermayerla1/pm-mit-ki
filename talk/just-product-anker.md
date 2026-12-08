@@ -21,6 +21,9 @@ Pro Vortragsblock gibt es einen oder zwei externe Belege. Sie zeigen, dass das n
 | | Pendo: „Rex“ ist ein geteilter Skill-Katalog hinter einem internen MCP-Server. „AI fluency is a sharing problem, not a training problem.“ | Dave Killeen (Pendo) |
 | | „Improve the environment, not the prototype.“ | Jens Rusitschka |
 | | Nicht alles braucht einen Agenten. Oft reicht ein deterministischer Workflow (n8n, Make). | Julia Bastian |
+| **Der Loop** | „The advantage becomes the speed of the loop“: vom Signal zur Software zum Beweis. | Dave Killeen |
+| | KI beschleunigt nur die Verdrahtung, die schon da ist. Time to Signal statt Time to Market. | Felix Geelhaar |
+| | Jeder neue Fehler aus der Produktion kommt ins Golden Dataset, dann wird alles neu gerechnet. | Catalina Turlea |
 | **5 · Lücke** | „A demo is something people admire. A product is something they get to depend on.“ | Simina Pasat |
 | | Definition of Done verschiebt sich von *shipped* zu *adopted*. | Faith Forster |
 | | Time to Signal statt Time to Market. Nur 4 % der Teams können eine Roadmap-Entscheidung auf Kundenevidenz zurückführen (Atlassian State of Product 2026). | Felix Geelhaar |
