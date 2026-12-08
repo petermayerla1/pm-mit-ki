@@ -39,7 +39,7 @@ Dieses Repo ist der Vortrag. Es gibt keine Folien. Hier liegt alles, was ihr bra
 
 | Ordner | Was drin ist |
 |---|---|
-| [`talk/`](talk/) | Der Vortrag als Leitfaden mit Sprechertext, Ablauf und Diskussionsfragen, plus Belege aus Just Product 2026 |
+| [`talk/`](talk/) | Belege und Weiterlesen: die Talks von Just Product 2026, auf die sich der Vortrag bezieht |
 | [`framework/`](framework/) | Templates: Inception, Prototyp→Produkt-Checkliste, Eval-Plan |
 | [`prompts/`](prompts/) | Prompt-Bibliothek für jede Phase, zum Kopieren und Anpassen |
 | [`demo/`](demo/) | Mini-Eval-Harness in Python. Zeigt, wie man misst, ob ein KI-Feature gut ist |
