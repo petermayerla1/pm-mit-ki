@@ -33,6 +33,21 @@ Bei uns heißt das **E2E Ownership**: Eine Person verantwortet ein Thema von End
 
 **Wie man das organisiert:** mit **Forward Deployed Engineers** in **Pods nach Industrie**. Die Branchenexperten sind schon im Sales dabei, bauen die Produktionsmodelle und integrieren neue Use Cases direkt in eine gemeinsame **Capability Map**. So wird aus jedem Kunden-Use-Case ein wiederverwendbarer Baustein für alle, statt einer Sonderlösung.
 
+```
+  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+  │  Pod Pharma  │  │  Pod Luxus   │  │  Pod …       │   Forward Deployed Engineers + Branchenexperten:
+  │  FDEs +      │  │  FDEs +      │  │              │   Kunde, Sales, Produktionsmodelle, neue Use Cases
+  │  Experten    │  │  Experten    │  │              │
+  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘
+         └────────── Capability Map ──────────┘         neue Use Cases werden Bausteine für alle
+  ┌──────────────────────────────────────────────────┐
+  │  PLATTFORM-TEAMS                                 │   Latenz · State-of-the-Art-Modelle ·
+  │                                                  │   Infrastruktur · Security
+  └──────────────────────────────────────────────────┘
+```
+
+Die Pods verantworten den Kunden und den Wert. Die Plattform sorgt dafür, dass alles schnell, sicher und auf dem neuesten Stand läuft.
+
 | | Viele machen | Der echte Effekt |
 |---|---|---|
 | Prototyp | KI hilft beim Konzept, danach geht es wie bisher durch Design und Entwicklung | Der PM baut selbst, die Übersetzungsschleife fällt weg (Frage 1) |
